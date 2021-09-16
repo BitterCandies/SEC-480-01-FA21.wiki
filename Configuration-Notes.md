@@ -119,7 +119,7 @@ I booted the new vm up and selected Install Xubuntu.
 
 This brought me to the next page to enter some information.
 * Your Name: tao
-* Computer's Name: ubuntu
+* Computer's Name: xubuntu-wan-tao
 * Username: tao
 * password:
 * confirm password:
