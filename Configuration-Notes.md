@@ -1,3 +1,5 @@
+# SUPER-IPMI
+
 I used the login sent to me by Devin and then logged into super10.cyber.local (the # after super is different per person). The System should be Off. This appeared on the main page when I logged in.
 
 After that, I looked up \\\rackstation.cyber.local\isos\F21 in the actual files. In there will be a file that has 'VMvisor installer' in the name somewhere. 
@@ -38,6 +40,8 @@ I confirmed that the DNS suffix was cyber.local.
 
 I used ESC to exit and confirmed the changes. 
 
+# SUPER10 WEBSITE
+
 After that, I left the ESXi interface and web-browsed to the device I just set up (super10.cyber.local). I logged in with root/pass. 
 
 From the main page that appeared when I logged in, I navigated to Storage. There were 2 different datastores. I renamed datastore1 to datastore1-super10. 
@@ -61,6 +65,8 @@ Once that was done, I navigated to Networking from the sidebar.
 I went to the virtual switches and created a new standard virtual switch called 480-WAN and deleted the Uplink.
 
 I then created a port group called 480-WAN and added the 480-WAN virtual switch to it.
+
+# 480-FW10
 
 Next step, I navigated to the VMs in the sidebar. I created a new virtual machine called 480-fw10. I selected ESXi 6.5, Linux, and Debian 10 (64-bit).
 
@@ -97,6 +103,8 @@ I then configured vyos using commands from my other notes. This included adding 
 * The system host-name.
 
 I entered `commit` and `save` to save these settings.
+
+# XUbuntu-WAN-Tao
 
 After I finished that, I went back to the ESXi website and created a new virtual machine called xubuntu-wan. It has ESXi 6.5, Linux, and Ubuntu (64-bit).
 
