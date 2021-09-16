@@ -2,6 +2,8 @@
 
 I used the login sent to me by Devin and then logged into super10.cyber.local (the # after super is different per person). The System should be Off. This appeared on the main page when I logged in.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/super-ipmi10%20website.png)
+
 After that, I looked up \\\rackstation.cyber.local\isos\F21 in the actual files. In there will be a file that has 'VMvisor installer' in the name somewhere. 
 
 On the supermicro website, I went to Virtual Media > CD-ROM Image. There are a few fields to fill out.
@@ -10,9 +12,17 @@ On the supermicro website, I went to Virtual Media > CD-ROM Image. There are a f
 * User (optional): suzannah.zimmerman@cyber
 * Password (optional): {Cyber.local password for suzannah.zimmerman}
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/virtualmedia.png)
+
 Then I mounted the image. It appeared in Device 1. Selected Save. Then I went to Remote Control and selected IKVM/HTML5. 
 
-This opened a separate window that contained the system. I then turned on the system via the Power Control in the new window. As soon as the system turned on, it loaded in and then I hit F11 as soon as it flashed the second screen where it offered to go into boot.
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/remotecontrol.png)
+
+This opened a separate window that contained the system. 
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/remotecontrol2.png)
+
+I then turned on the system via the Power Control in the new window. As soon as the system turned on, it loaded in and then I hit F11 as soon as it flashed the second screen where it offered to go into boot.
 
 It asked me to select the boot device and this is the only problem I had during this Milestone. The instructions lead us to select the ATEN Virtual CDROM YSOJ but using that boot device led me to a different student's configuration. So I had to select the Micron_1300 boot device. Everything is the same otherwise. It took awhile to get the installation done. 
 
@@ -30,6 +40,8 @@ Then entered the new Root password.
 
 It asked to confirm the installation and I hit F11 to do so. Once it confirmed and I rebooted, it turned on and gave me the option to go to F2 to login and set things up. This part was where I had realized I had hit the snag because it did not accept my root password despite me entering it and confirming it. The other tip-off that there was a problem was that it was already configured IP wise. Upon normal initial set up, it is configured to use DHCP. 
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/remotecontrol3.png)
+
 So I hit F2 and logged in using root and the password. 
 
 Next was to configure it. I went to Configure Management Network > IPv4 Configuration. I selected Set static IPv4 address and network configuration via spacebar. Then I entered the assigned IPv4 address, subnet mask, and default gateway. 
@@ -43,6 +55,8 @@ I used ESC to exit and confirmed the changes.
 # SUPER10 WEBSITE
 
 After that, I left the ESXi interface and web-browsed to the device I just set up (super10.cyber.local). I logged in with root/pass. 
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/super10%20website.png)
 
 From the main page that appeared when I logged in, I navigated to Storage. There were 2 different datastores. I renamed datastore1 to datastore1-super10. 
 
@@ -59,6 +73,8 @@ I then selected the 2nd datastore and browsed to it. It only had a .sdd.sf file 
 I selected Create Directory and called it 'isos'.
 
 Then I uploaded from the \\\rackstation\isos\F21. The uploads went into the new 'isos' directory on the 2nd datastore. I pulled down vyos-rolling-latest and xubuntu.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/storage.png)
 
 Once that was done, I navigated to Networking from the sidebar.
 
@@ -80,6 +96,8 @@ I edited it to have
 * Adapter 1 is on the VM Network.
 * Adapter 2 is on the 480-WAN.
 * CD/DVD Drive is pointed to the vyos-rolling-latest in the isos directory on the 2nd datastore.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/480-fw10.png)
 
 On the new vyos, I logged in with vyos/vyos.
 
@@ -119,6 +137,8 @@ It has:
 * Network adapter on VM Network.
 * CD/DVD Drive 1 on xubuntu file from datastore2 isos.
 * Select connect at power on.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/xubuntu-wan-tao.png)
 
 I booted the new vm up and selected Install Xubuntu.
 
