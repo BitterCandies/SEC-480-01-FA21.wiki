@@ -1,6 +1,6 @@
 I used the login sent to me by Devin and then logged into super10.cyber.local (the # after super is different per person). The System should be Off. This appeared on the main page when I logged in.
 
-After that, I looked up \\rackstation.cyber.local\isos\F21 in the actual files. In there will be a file that has 'VMvisor installer' in the name somewhere. 
+After that, I looked up \\\rackstation.cyber.local\isos\F21 in the actual files. In there will be a file that has 'VMvisor installer' in the name somewhere. 
 
 [Image]
 
