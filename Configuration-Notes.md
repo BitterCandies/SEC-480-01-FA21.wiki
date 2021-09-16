@@ -158,11 +158,12 @@ I installed git with `sudo apt install git`.
 
 I entered `git clone https://github.com/gmcyber/480share`
 
-`chmod +x ubuntu-sealer.sh`
-
-`sudo ./ubuntu-sealer.sh`
-
-`sudo shutdown -h now`
+```
+cd /480share
+chmod +x ubuntu-sealer.sh
+sudo ./ubuntu-sealer.sh
+sudo shutdown -h now
+```
 
 I edited the settings and changed the CD/DVD Drive 1 to Host device, turned off connect at power on, and then the Network adapter to 480-WAN. I also made a new snapshot of this vm.
 
