@@ -6,6 +6,8 @@ I used the login sent to me by Devin and then logged into super10.cyber.local (t
 
 After that, I looked up \\\rackstation.cyber.local\isos\F21 in the actual files. In there will be a file that has 'VMvisor installer' in the name somewhere. 
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/rackstation.png)
+
 On the supermicro website, I went to Virtual Media > CD-ROM Image. There are a few fields to fill out.
 * Share Host: rackstation
 * Path to image: \isos\F21\VMware-VMvisor-Installer-201912001...etc
@@ -46,7 +48,11 @@ So I hit F2 and logged in using root and the password.
 
 Next was to configure it. I went to Configure Management Network > IPv4 Configuration. I selected Set static IPv4 address and network configuration via spacebar. Then I entered the assigned IPv4 address, subnet mask, and default gateway.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ipv4settings.png)
+
 After IPv4 configuration was DNS configuration. Primary and alternate DNS servers were set to 192.168.4.4 and 4.5. The hostname was changed to super10. 
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/dnssettings.png)
 
 I confirmed that the DNS suffix was cyber.local. 
 
@@ -66,6 +72,10 @@ I added a new one.
 
 I named it datastore2-super10. I selected use full disk and VMFS 6.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/newdatastore1.png)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/newdatastore2.png)
+
 I selected finish and confirmed by clicking yes.
 
 I then selected the 2nd datastore and browsed to it. It only had a .sdd.sf file on it.
@@ -80,7 +90,11 @@ Once that was done, I navigated to Networking from the sidebar.
 
 I went to the virtual switches and created a new standard virtual switch called 480-WAN and deleted the Uplink.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/switchlist.png)
+
 I then created a port group called 480-WAN and added the 480-WAN virtual switch to it.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/480-wanportgroup.png)
 
 # 480-FW10
 
@@ -113,12 +127,20 @@ In the settings of the vm, I switched the CD/DVD Drive 1 to Host device and unse
 
 Then I took a base snapshot called 'Safe' and powered the system back on.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/snapshottaking.png)
+
 I then configured [vyos](https://github.com/BitterCandies/SEC-350-SP21/wiki/VyOS) using commands from my other notes. This included adding the eth0 address (from the assigned list) and its description. I also added the eth1 address and its description.
 * I added the default gateway.
 * The name-servers.
 * The dns forwarding listen-address and allow-from IPs.
 * A nat source rule.
 * The system host-name.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/480-fw10settings.png)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/480-fw10settings2.png)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/480-fw10settings3.png)
 
 I entered `commit` and `save` to save these settings.
 
