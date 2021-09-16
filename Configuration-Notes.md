@@ -24,7 +24,7 @@ This opened a separate window that contained the system.
 
 I then turned on the system via the Power Control in the new window. As soon as the system turned on, it loaded in and then I hit F11 as soon as it flashed the second screen where it offered to go into boot.
 
-It asked me to select the boot device and this is the only problem I had during this Milestone. The instructions lead us to select the ATEN Virtual CDROM YSOJ but using that boot device led me to a different student's configuration. So I had to select the Micron_1300 boot device. Everything is the same otherwise. It took awhile to get the installation done. 
+It asked me to select the boot device and this is the only problem I had during this Milestone. The instructions lead us to select the `ATEN Virtual CDROM YSOJ` but using that boot device led me to a different student's configuration. So I had to select the `Micron_1300` boot device. Everything is the same otherwise. It took awhile to get the installation done. 
 
 Then it came up with the welcome ESXi 6.7.0 Installation screen. I hit Enter to continue. 
 
@@ -44,7 +44,7 @@ It asked to confirm the installation and I hit F11 to do so. Once it confirmed a
 
 So I hit F2 and logged in using root and the password. 
 
-Next was to configure it. I went to Configure Management Network > IPv4 Configuration. I selected Set static IPv4 address and network configuration via spacebar. Then I entered the assigned IPv4 address, subnet mask, and default gateway. 
+Next was to configure it. I went to Configure Management Network > IPv4 Configuration. I selected Set static IPv4 address and network configuration via spacebar. Then I entered the assigned IPv4 address, subnet mask, and default gateway.
 
 After IPv4 configuration was DNS configuration. Primary and alternate DNS servers were set to 192.168.4.4 and 4.5. The hostname was changed to super10. 
 
@@ -113,7 +113,7 @@ In the settings of the vm, I switched the CD/DVD Drive 1 to Host device and unse
 
 Then I took a base snapshot called 'Safe' and powered the system back on.
 
-I then configured vyos using commands from my other notes. This included adding the eth0 address (from the assigned list) and its description. I also added the eth1 address and its description.
+I then configured [vyos](https://github.com/BitterCandies/SEC-350-SP21/wiki/VyOS) using commands from my other notes. This included adding the eth0 address (from the assigned list) and its description. I also added the eth1 address and its description.
 * I added the default gateway.
 * The name-servers.
 * The dns forwarding listen-address and allow-from IPs.
