@@ -4,3 +4,9 @@
 * Followed Milestone 1.3 ISOs and networking
 * Followed Milestone 1.4 VyOS configuration and Xubuntu-WAN VM creation
 * Configured Xubuntu-WAN.
+
+# 09/21/2021
+* Worked on Milestone 2, hit another wall attempting to ssh to dc10-tao from xubuntu-wan-tao.
+### Problem
+* Attempting to ssh to deployer only returns with `Permission denied (publickey, password, keyboard-interactive)`.
+* Using -v, -vv, or -vvv for verbose debugging tells us that there are return packets coming from dc10-tao under type 51. Type 51 is categorized as a public key authentication error of some sort.
