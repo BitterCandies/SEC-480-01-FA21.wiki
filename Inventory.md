@@ -5,3 +5,5 @@
 | 480-fw10 | CYBER.LOCAL | 192.168.3.50 
 | 480-fw10 | 480-WAN | 10.0.17.2
 | xubuntu-wan | 480-WAN | 10.0.17.100
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/network%20diagram.JPG)
