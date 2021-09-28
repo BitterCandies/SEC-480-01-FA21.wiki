@@ -10,3 +10,22 @@
 ### Problem
 * Attempting to ssh to deployer only returns with `Permission denied (publickey, password, keyboard-interactive)`.
 * Using -v, -vv, or -vvv for verbose debugging tells us that there are return packets coming from dc10-tao under type 51. Type 51 is categorized as a public key authentication error of some sort.
+
+# 09/25/2021
+* This was continuously researched between the 21st and the 25th. On the 25th, myself and Devin attempted to reset the dc10-tao back to its snapshot, at which point it still did not give the desired outcome.
+
+# 09/27/2021
+* After instructions to redo the sysprep, ssh from xubuntu-wan-tao to dc10-tao was **successful**. The following methods were used to undo it:
+```
+Remove-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+```
+Additionally, `regedit` was used to specifically flip the Shellids to `False` and also `Delete` the OpenSSH DefaultShell property.
+* Restarted the machine and then re-did those commands. Namely:
+```
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+Start-Service sshd
+# a good time to complete via remote ssh
+Set-Service -Name sshd -StartupType 'Automatic'
+Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true
+New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
+```
