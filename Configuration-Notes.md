@@ -1,4 +1,6 @@
-# SUPER-IPMI
+# Milestone 1
+
+## SUPER-IPMI
 
 I used the login sent to me by Devin and then logged into super10.cyber.local (the # after super is different per person). The System should be Off. This appeared on the main page when I logged in.
 
@@ -58,7 +60,7 @@ I confirmed that the DNS suffix was cyber.local.
 
 I used ESC to exit and confirmed the changes. 
 
-# SUPER10 WEBSITE
+## SUPER10 WEBSITE
 
 After that, I left the ESXi interface and web-browsed to the device I just set up (super10.cyber.local). I logged in with root/pass. 
 
@@ -96,7 +98,7 @@ I then created a port group called 480-WAN and added the 480-WAN virtual switch 
 
 ![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/480-wanportgroup.png)
 
-# 480-FW10
+## 480-FW10
 
 Next step, I navigated to the VMs in the sidebar. I created a new virtual machine called 480-fw10. I selected ESXi 6.5, Linux, and Debian 10 (64-bit).
 
@@ -144,7 +146,7 @@ I then configured [vyos](https://github.com/BitterCandies/SEC-350-SP21/wiki/VyOS
 
 I entered `commit` and `save` to save these settings.
 
-# XUbuntu-WAN-Tao
+## XUbuntu-WAN-Tao
 
 After I finished that, I went back to the ESXi website and created a new virtual machine called xubuntu-wan. It has ESXi 6.5, Linux, and Ubuntu (64-bit).
 
@@ -192,3 +194,9 @@ This required downloading a file, which can be found [here](https://github.com/B
 I edited the settings and changed the CD/DVD Drive 1 to Host device, turned off connect at power on, and then the Network adapter to 480-WAN. I also made a new snapshot of this vm.
 
 I booted up the vm again and edited the adapter connection. In IPv4 settings, I added the assigned ip, netmask 24, and the gateway.
+
+# Milestone 2
+
+## DC10-Tao
+
+I followed along with the sys-prep demo. This included updating everything as much as possible and running the given sys-prep commands. A wall (described in the [Journal]()) was hit for awhile and then eventually fixed. An administrator user `deployer` was created. 
