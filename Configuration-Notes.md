@@ -199,4 +199,10 @@ I booted up the vm again and edited the adapter connection. In IPv4 settings, I 
 
 ## DC10-Tao
 
-I followed along with the sys-prep demo. This included updating everything as much as possible and running the given sys-prep commands. A wall (described in the [Journal]()) was hit for awhile and then eventually fixed. An administrator user `deployer` was created. 
+I followed along with the sys-prep demo. This included updating everything as much as possible and running the given sys-prep commands. A wall (described in the [Journal]()) was hit for awhile and then eventually fixed. An administrator user `deployer` was created. I used the following commands to install everything for the servers:
+```
+Add-WindowsFeature AD-Domain-Services
+Install-ADDSForest -DomainName tao.local -InstallDNS
+(Y) Yes
+SafeModeAdministratorPassword: [REDACTED]
+```
