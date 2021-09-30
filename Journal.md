@@ -31,4 +31,7 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 ```
 
 # 09/29/2021
-* Finished up Milestone 2. This specifically includes installing adds, dns, dhcp, and making a new domain user on dc10-tao. 
+* Finished up Milestone 2. This specifically includes installing adds, dns, dhcp, and making a new domain user on dc10-tao.
+
+# 09/30/2021
+* I did Milestone 3. Main focus was downloading the VCenter ISO, booting up Xubuntu-wan-tao with that ISO as the selected CD/DVD Drive. There was a pretty straightforward process of installing and configuring it, and then simply pulling it up in a web browser on xubuntu-wan-tao.
