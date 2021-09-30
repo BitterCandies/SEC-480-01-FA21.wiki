@@ -308,4 +308,11 @@ Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 
 _Remmina for the demo video was installed via `sudo apt install remmina` on xubuntu-wan-tao_
 
+# Milestone 3
+## VCenter
+
+This starts by uploading the VCSA ISO file onto Datastore 2 from rackstation. After that, I go into Xubuntu-WAN's settings and change the CD/DVD Drive to Datastore ISO file, where I selected the newly VCSA ISO. I booted it up and it actually opened the file path to the VCenter installer. This was /media/tao/VMware VCSA/vcsa-ui-installer/lin64/. In there is the basic 'installer' file. 
+
+
+
 # [Back to the Top](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
