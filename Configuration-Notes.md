@@ -199,10 +199,31 @@ I booted up the vm again and edited the adapter connection. In IPv4 settings, I 
 
 ## DC10-Tao
 
-I followed along with the sys-prep demo. This included updating everything as much as possible and running the given sys-prep commands. A wall (described in the [Journal]()) was hit for awhile and then eventually fixed. An administrator user `deployer` was created. I used the following commands to install everything for the servers:
+I followed along with the sys-prep demo. This included updating everything as much as possible and running the given sys-prep commands. A wall (described in the [Journal]()) was hit for awhile and then eventually fixed. An administrator user `deployer` was created. I used the following commands to set up things:
 ```
-Add-WindowsFeature AD-Domain-Services
-Install-ADDSForest -DomainName tao.local -InstallDNS
+Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
+Install-ADDSForest -DomainName tao.local 
 (Y) Yes
 SafeModeAdministratorPassword: [REDACTED]
+
+Install-WindowsFeature DNS -IncludeManagementTools
+Add-DNSServerPrimaryZone -NetworkID 10.0.17.0/24 -ZoneFile "10.0.17.4.in-addr.arpa.dns"
+Add-DNSServerForwarder -IPAddress 8.8.8.8 -PassThru
+Add-DNSServerResourceRecordPTR -Name "4" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny -PTRDomainName "dc10-tao.tao.local"
+Add-DNSServerResourceRecordA -Name "480-fw10" -ZoneName "tao.local" -AllowUpdateAny -IPv4Address "10.0.17.2"
+Add-DNSServerResourceRecordA -Name "xubuntu-wan-tao" -ZoneName "tao.local" -AllowUpdateAny -IPv4Address "10.0.17.100"
+Add-DNSServerResourceRecordA -Name "vcenter" -ZoneName "tao.local" -AllowUpdateAny -IPv4Address "10.0.17.3"
+
+Install-WindowsFeature DHCP -IncludeManagementTools
+netsh dhcp add securitygroups
+Add-DHCPServerv4Scope -Name "tao.local" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 -State Active
+Set-DHCPServerv4OptionValue -ScopeID 10.0.17.0 -DNSDomain tao.local -DNSServer 10.0.17.4 -Router 10.0.17.2
+Set-DHCPServerv4Scope -ScopeID 10.0.17.0 -LeaseDuration 1.00:00:00
+Add-DHCPServerInDC -DNSName tao.local -IPAddress 10.0.17.4 # This required using the Domain Admin User
+
+net user tao-adm.zimm.local [password] /ADD /DOMAIN
+net group "Domain Admins" tao-adm.zimm.local /ADD /DOMAIN
+
+Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0
+Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 ```
