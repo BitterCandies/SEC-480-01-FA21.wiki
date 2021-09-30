@@ -29,3 +29,6 @@ Set-Service -Name sshd -StartupType 'Automatic'
 Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true
 New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
 ```
+
+# 09/29/2021
+* Finished up Milestone 2. This specifically includes installing adds, dns, dhcp, and making a new domain user on dc10-tao. 
