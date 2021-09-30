@@ -313,6 +313,40 @@ _Remmina for the demo video was installed via `sudo apt install remmina` on xubu
 
 This starts by uploading the VCSA ISO file onto Datastore 2 from rackstation. After that, I go into Xubuntu-WAN's settings and change the CD/DVD Drive to Datastore ISO file, where I selected the newly VCSA ISO. I booted it up and it actually opened the file path to the VCenter installer. This was /media/tao/VMware VCSA/vcsa-ui-installer/lin64/. In there is the basic 'installer' file. 
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone3/filepathinstaller.png)
 
+After that, it was mostly a matter of running the installer, accepting some defaults, adding a few changes, and then configuring the datacenter and host. Stage 1 had some defaults, but here are pictures of some things that were changed:
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone3/stage1-4.png)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone3/stage1-5.png)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone3/stage1-7.png)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone3/stage1-8.png)
+
+Anytime it refers to super10.cyber.local, I instead referred to 192.168.3.20, its ip. There is likely some sort of misconfiguration that is not allowing it to dns properly. After stage 1 was stage 2, which was much shorter but here are the settings for it:
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone3/stage2-2.png)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone3/stage2-3.png)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone3/stage2finish.png)
+
+After that, I opened the web browser and navigated to https://vcenter.tao.local. I logged in with the set password for the administrator account. Once logged in, I reset anything needed to green and then added a new datacenter.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone3/newdatacenter.png)
+
+After that was added, I added a new host.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone3/addhost.png)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone3/addhost-1.png)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone3/addhost-2.png)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone3/addhostfinish.png)
+
+The not-shown steps of the stages and the host configuration were all set on the defaults (in some cases there weren't other choices anyway).
 
 # [Back to the Top](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
