@@ -199,7 +199,33 @@ I booted up the vm again and edited the adapter connection. In IPv4 settings, I 
 
 ## DC10-Tao
 
-I followed along with the sys-prep demo. This included updating everything as much as possible and running the given sys-prep commands. A wall (described in the [Journal](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Journal)) was hit for awhile and then eventually fixed. An administrator user `deployer` was created. I used the following commands to set up things:
+I followed along with the sys-prep demo. This included updating everything as much as possible and running the given sys-prep commands. 
+
+This began by adding a new vm using the .ISO file instructed to download.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/dc10-tao.png)
+
+I named it server19-gui. I selected ESXi 6.5, Windows, and then Windows 2016 (64-bit).
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/dc10-tao2.png)
+
+After that, I selected datastore2.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/dc10-tao3.png)
+
+And then I specified 2 CPUs, 4096MB of Memory, 1 Hard Disk with 40GB (thin provisioned), 2nd Hard Disk 40GB (also thin provisioned), Net Adapter 1 on VM Network (Connect at power on, and selected connect). CD/DVD as Datastore ISO (connect and connect at power on), which required me to select the ISO that was downloaded. Once that was completed, I booted it up. In booting it, I made sure while doing the intial configuration to select Windows Server 2019 Standard Desktop Experience. At the Administrator password screen, I hit CTRL+SHIFT+F3. The system rebooted on its own and I used powershell to `sconfig` it.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/usingsconfig.png)
+
+This is all that is needed to use sconfig. Update Settings were changed to manual, and then I updated everything as much as possible.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/updating.png)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/finishedupdates.png)
+
+
+
+A wall (described in the [Journal](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Journal)) was hit for awhile and then eventually fixed. An administrator user `deployer` was created. I used the following commands to set up things:
 ```
 Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
 Install-ADDSForest -DomainName tao.local 
