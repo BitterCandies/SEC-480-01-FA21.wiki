@@ -1,4 +1,4 @@
-# Milestone 1
+# Milestone 1 [Back](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
 
 ## SUPER-IPMI
 
@@ -195,7 +195,7 @@ I edited the settings and changed the CD/DVD Drive 1 to Host device, turned off 
 
 I booted up the vm again and edited the adapter connection. In IPv4 settings, I added the assigned ip, netmask 24, and the gateway.
 
-# Milestone 2
+# Milestone 2 [Back](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
 
 ## DC10-Tao
 
