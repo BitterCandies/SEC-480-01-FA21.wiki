@@ -227,3 +227,5 @@ net group "Domain Admins" tao-adm.zimm.local /ADD /DOMAIN
 Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0
 Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 ```
+
+_Remmina for the demo video was installed via `sudo apt install remmina` on xubuntu-wan-tao_
