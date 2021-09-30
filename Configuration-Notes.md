@@ -54,8 +54,6 @@ Next was to configure it. I went to Configure Management Network > IPv4 Configur
 
 After IPv4 configuration was DNS configuration. Primary and alternate DNS servers were set to 192.168.4.4 and 4.5. The hostname was changed to super10. 
 
-![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone1/dnssettings.png)
-
 I confirmed that the DNS suffix was cyber.local. 
 
 I used ESC to exit and confirmed the changes. 
@@ -225,7 +223,59 @@ This is all that is needed to use sconfig. Update Settings were changed to manua
 
 Once those were done, I installed VMWare Tools.
 
-![vmwaretools]()
+![vmwaretools](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/vmwaretools.png)
+
+I added deployer as an administrator account.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/addingdeployer.png)
+
+There were some given sysprep commands, so I installed OpenSSh.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/sysprepcmds.png)
+
+I started SSH and then added the HKLM paths and edited some of the binaries.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/sysprepcmds2.png)
+
+Using these given sysprep commands, I learned the hard way that they have to be exactly perfect. Then I used Disk Cleanup to make sure I was deleting everything and then ensuring there were no shadow copies.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/diskcleanup.png)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/diskcleanupconfirmnoshadowcopies.png)
+
+Following this, I used `wget` to grab [unattend.xml](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/unattend.xml) and put it in the C: drive. Then I closed the sysprep window and used a command to run sysprep instead. I restarted and then used `c:\Windows\System32\Sysprep\Sysprep.exe /oobe /generalize /unattend:C:\unattend.xml` in the command line as Administrator.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/runningsysprep.png)
+
+This will cause the system to shutdown. I went and changed the CD/DVD Media to Host Device and then unchecked Connect at power on; I also unchecked Connect. 
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/changecddvdtohost.png)
+
+I then made a Safe snapshot of the VM. After that, I turned it right back on, changed it to 480-WAN and updated the IPv4 settings.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/settingdc10ipv4.png)
+
+All of this should have allowed me to SSH from xubuntu-wan-tao to dc10-tao. Eventually it did following some finnicking.
+
+I used the following commands to install everything about the domain controller from ssh. I started off by installing adds, a forest, and dns.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/installingstuff.png)
+
+Then I added a local domain user. This also included adding them to the domain admin group (command not shown in photo).
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/creatingdomainuser.jpg)
+
+I configured DNS and added the records (photo has record commands).
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/addingdnsrecords.png)
+
+Configured DHCP to work with ADDS and DNS. Added remote desktop capability, tested via Remmina.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/remmina.png)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/remmina2.png)
+
+An entire list of the commands used is down below.
 
 A wall (described in the [Journal](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Journal)) was hit for awhile and then eventually fixed. An administrator user `deployer` was created. I used the following commands to set up things:
 ```
