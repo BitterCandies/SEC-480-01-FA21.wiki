@@ -223,7 +223,9 @@ This is all that is needed to use sconfig. Update Settings were changed to manua
 
 ![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone2/finishedupdates.png)
 
+Once those were done, I installed VMWare Tools.
 
+![vmwaretools]()
 
 A wall (described in the [Journal](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Journal)) was hit for awhile and then eventually fixed. An administrator user `deployer` was created. I used the following commands to set up things:
 ```
