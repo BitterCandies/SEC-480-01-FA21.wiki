@@ -229,3 +229,5 @@ Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 ```
 
 _Remmina for the demo video was installed via `sudo apt install remmina` on xubuntu-wan-tao_
+
+# [Back to the Top](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
