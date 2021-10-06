@@ -349,4 +349,11 @@ After that was added, I added a new host.
 
 The not-shown steps of the stages and the host configuration were all set on the defaults (in some cases there weren't other choices anyway).
 
+# Milestone 4
+## 4.1 Active Directory as an SSO Provider
+
+## 4.2 Licensing vCenter and Super10
+
+## 4.3 CentOS 7 Base Image (part way through this)
+
 # [Back to the Top](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
