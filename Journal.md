@@ -35,3 +35,6 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 
 # 09/30/2021
 * I did Milestone 3. Main focus was downloading the VCenter ISO, booting up Xubuntu-wan-tao with that ISO as the selected CD/DVD Drive. There was a pretty straightforward process of installing and configuring it, and then simply pulling it up in a web browser on xubuntu-wan-tao.
+
+# 10/05/2021
+* Milestone 4.1 and 4.2 completed. I couldn't access //rackstation/isos for some reason for 4.3 so working on that.
