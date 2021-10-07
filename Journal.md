@@ -40,4 +40,5 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 * Milestone 4.1 and 4.2 completed. I couldn't access //rackstation/isos for some reason for 4.3 so working on that.
 
 # 10/06/2021
-* Milestone 4.3 and 4.4 done. 
+* Milestone 4.3 and 4.4 done.
+* Worked through 5.1. Created tao sudo user, named the host fog-tao, set an IP for 10.0.17.5, added A and PTR records for it, configured the second disk, and installed FOG. 
