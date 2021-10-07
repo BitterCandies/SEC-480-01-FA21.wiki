@@ -41,4 +41,5 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 
 # 10/06/2021
 * Milestone 4.3 and 4.4 done.
-* Worked through 5.1. Created tao sudo user, named the host fog-tao, set an IP for 10.0.17.5, added A and PTR records for it, configured the second disk, and installed FOG. 
+* Worked through 5.1. Created tao sudo user, named the host fog-tao, set an IP for 10.0.17.5, added A and PTR records for it, configured the second disk, and installed FOG.
+* Upon attempting to work through 5.2, I hit a wall because I learned that I hadn't actually made a snapshot for the ubuntu vm. Seeing as I couldn't possibly go back, I made a snapshot of its current state and attempted to continue from there, even just so I could learn the process from the video. Attempting to configure xubuntu-capture-target has been unsuccessful. The first shutdown with the quick registration and inventory worked fine, but the second boot of it continuously returned with an error, at which point it would reboot and try over and over again to no avail.
