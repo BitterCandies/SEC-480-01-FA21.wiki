@@ -438,4 +438,8 @@ Now 'fog' is a new VM. I changed the Network Adapter to 480-WAN via `$newvm | Ge
 
 Once it was connected, I used `$newvm | Start-VM` to start the fog VM.
 
+# Milestone 5
+
+
+
 # [Back to the Top](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
