@@ -440,6 +440,8 @@ Once it was connected, I used `$newvm | Start-VM` to start the fog VM.
 
 # Milestone 5
 
+## 5.1 Installing FOG
 
+## 5.2 Image Capture
 
 # [Back to the Top](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
