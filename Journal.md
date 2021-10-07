@@ -43,3 +43,6 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 * Milestone 4.3 and 4.4 done.
 * Worked through 5.1. Created tao sudo user, named the host fog-tao, set an IP for 10.0.17.5, added A and PTR records for it, configured the second disk, and installed FOG.
 * Upon attempting to work through 5.2, I hit a wall because I learned that I hadn't actually made a snapshot for the ubuntu vm. Seeing as I couldn't possibly go back, I made a snapshot of its current state and attempted to continue from there, even just so I could learn the process from the video. Attempting to configure xubuntu-capture-target has been unsuccessful. The first shutdown with the quick registration and inventory worked fine, but the second boot of it continuously returned with an error, at which point it would reboot and try over and over again to no avail.
+
+# 10/07/2021
+* Had to re-work through 5.2. Instead of making a snapshot for the xubuntu-wan, I just set up a new xubuntu and followed the same instructions as milestone 1, stopping only at the snapshot. Password for tao on xubuntu2: (hell, no one)*self hint. I made the linked clone for it, xubuntu2.linked, and then the non-linked vm from that clone for the BASE file. And then a linked clone (xubuntu-capture-target) from that new BASE file.
