@@ -1,3 +1,8 @@
+* [Milestone 2](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes#milestone-2)
+* [Milestone 3](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes#milestone-3)
+* [Milestone 4](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes#milestone-4)
+* [Milestone 5](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes#milestone-5)
+
 # Milestone 1
 
 ## SUPER-IPMI
