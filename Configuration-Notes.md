@@ -354,57 +354,117 @@ The not-shown steps of the stages and the host configuration were all set on the
 
 I started by opening the menu, selecting administration, and then selecting configuration.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/1.jpg)
+
 I selected active directory domain and  then selected Join AD. In the pop-up, I entered the information and login for the domain admin on dc10 and the domain of tao.local.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/2.jpg)
 
 In order to join the domain properly, I opened a new tab to the vcenter.tao.local:5480. That opened the Management website and I logged in with the vcenter administrator account.
 
-In that home page, I selected Actions in the top right and then Restart.
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/3.jpg)
+
+In that home page, I selected Actions in the top right and then Reboot.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/4.jpg)
 
 After the restart, I returned to the normal vcenter tab. Still under Menu > Administration > Configuration, I selected Identity Source and then Add Identity Source. In the pop-up, I specified tao.local. I hit done on that pop-up and then in the list of identity sources, I selected the newly added one (tao.local) and clicked on Set as Default.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/5.jpg)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/6.jpg)
+
 Under the Administration, just above Configuration is Users and Groups. Under Users and Groups > Groups > Scroll to find Administrators. Then I clicked on Add Members. I used the drop-down menu in the pop-up here to select tao.local and then searched for Domain Admins. Then I hit done.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/7.jpg)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/8.jpg)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/9.jpg)
+
 This allowed me to log on to vcenter.tao.local using tao-adm.zimm.local. 
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/10.jpg)
 
 ## 4.2 Licensing vCenter and Super10
 
 This starts on the vcenter.tao.local home page. Right clicked on vcenter.tao.local, selected Assign License and then New License. I entered the vcenter key and named it vcenter-480-fa21-tao. Then I hit OK.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/11.jpg)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/12.jpg)
+
 For the ESXi key, I 'opened' vcenter.tao.local into tao.local and then 192.168.3.20. Then I right clicked on 192.168.3.20 and did pretty much the same thing as the vcenter license. Assign License > New License. Entered vsphere/esxi key, named it esxi-super10. 
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/13.jpg)
 
 ## 4.3 CentOS 7 Base Image
 
 I pulled down the CentOS 7 iso file into the /datastore2-super10/isos directory.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/14.jpg)
+
 Created a new VM IN VCENTER.TAO.LOCAL. Not in super10.cyber.local.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/15.jpg)
 
 I named it centos7-2009-base.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/16.jpg)
+
 I selected ESXi 6.5 again.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/17.jpg)
 
 Used the drop-downs to specify Linux and CentOS 7.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/18.jpg)
+
 I made sure the first hard disk had 16GB and thin provisioning, as well as the second hard disk having 30GB and thin provisioning. I selected the network to be VM Network. Then the CD/DVD Drive was set to the Datastore ISO for CentOS 7. Clicked Connect and confirmed Connect at Power On.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/19.jpg)
 
 Turned on the CentOS and hit enter at the first screen, selecting Test this media & install CentOS 7.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/20.jpg)
+
 As soon as it opened the GUI for the installation, I selected Installation Destination and then the 16GB disk. Then Done.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/21.jpg)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/22.jpg)
 
 Back at the main screen > Software Selection. 
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/23.jpg)
+
 Selected Infrastructure Server, then Done. Then Begin Installation.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/24.jpg)
 
 Entered the Root password. Done.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/25.jpg)
+
 Created a user called deployer, gave them a password, added them to administrators. Then all that was left was to wait.
 
-Logged in with root, used nmtui to automatically connect to the internet, then updated everything. Cleaned the yum cache.
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/26.jpg)
+
+Logged in with root, used nmtui to automatically connect to the internet, then updated everything via `yum update`. Cleaned the yum cache with `yum clean all`.
 
 Used the command 'sys-unconfig'. This also caused it to shut down, but that was normal.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/27.jpg)
+
 Edited the settings of the centos7 vm and changed the CD/DVD Drive to Client Device (or host, doesn't really matter).
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/28.jpg)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/29.jpg)
+
 After the edit, I took a Safe snapshot.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/30.jpg)
 
 ## 4.4 PowerShell(pwsh) and PowerCLI
 
@@ -412,9 +472,15 @@ In a terminal on the xubuntu-wan-480, used `sudo snap install powershell --class
 
 Used `pwsh` to enter into powershell.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/31.jpg)
+
 In powershell, used `Install-Module VMware.PowerCLI -Scope CurrentUser`. Selected `Y`. Checked this with `Get-Module VMware.PowerCLI -ListAvailable`.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/32.jpg)
+
 After that, used `Set-PowerCLIConfiguration -InvalidCertificateAction Ignore`.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/33.jpg)
 
 Then I used `Connect-VIServer -Server vcenter.tao.local`.
 
@@ -422,7 +488,13 @@ I was able to login to the crednetials with tao-adm.zimm.local and the password.
 
 With that set, I was able to use `Get-VM` to check the list of VMs.
 
-On the vcenter.tao.local, I created a new VM and Template folder called Base VMs.
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/34.jpg)
+
+On the vcenter.tao.local, I created a new VM and Template folder called BASE-VMs.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/35.jpg)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/36.jpg)
 
 Back on the xubuntu-wan-tao terminal with powershell. Created the variable $base_vm using `Get-VM -Name centos7-2009-base`.
 
@@ -430,13 +502,21 @@ Created the variable $snapshot using `Get-Snapshot -VM $base_vm -Name "Safe"`.
 
 Created the variable $vmhost using `Get-VMHost -Name 192.168.3.20`.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/37.jpg)
+
 Created the variable $dstore using `Get-DataStore datastore2-super10`.
 
 Created the variable $newvm using `New-VM -Name "fog" -VM $base_vm -LinkedClone -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $dstore`.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/38.jpg)
+
 Now 'fog' is a new VM. I changed the Network Adapter to 480-WAN via `$newvm | Get-NetworkAdapter | Set-NetworkAdapter -NetworkName 480-WAN -Confirm:$false`.
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/39.jpg)
+
 Once it was connected, I used `$newvm | Start-VM` to start the fog VM.
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone4/40.jpg)
 
 # Milestone 5
 
