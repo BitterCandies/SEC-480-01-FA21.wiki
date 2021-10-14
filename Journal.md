@@ -46,3 +46,6 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 
 # 10/07/2021
 * Had to re-work through 5.2. Instead of making a snapshot for the xubuntu-wan, I just set up a new xubuntu and followed the same instructions as milestone 1, stopping only at the snapshot. Password for tao on xubuntu2: (hell, no one)*self hint. I made the linked clone for it, xubuntu2.linked, and then the non-linked vm from that clone for the BASE file. And then a linked clone (xubuntu-capture-target) from that new BASE file. I worked all the way through the video and `all that is left is Deliverable 4 and the Journal`.
+
+# 10/13/2021
+* I've filled in the wiki configuration notes for Milestone 5.
