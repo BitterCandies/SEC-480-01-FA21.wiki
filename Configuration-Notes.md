@@ -489,7 +489,7 @@ After that, used `Set-PowerCLIConfiguration -InvalidCertificateAction Ignore`.
 
 Then I used `Connect-VIServer -Server vcenter.tao.local`.
 
-I was able to login to the crednetials with tao-adm.zimm.local and the password.
+I was able to login to the credentials with tao-adm.zimm.local and the password.
 
 With that set, I was able to use `Get-VM` to check the list of VMs.
 
