@@ -529,31 +529,31 @@ Once it was connected, I used `$newvm | Start-VM` to start the fog VM.
 
 Since I left off having created fog-tao, I booted it up here and created a tao admin account on it. I changed the name to fog-tao, gave it the static IP for 17.5, and added the A and PTR records for my server. The important part is what happened after that. As root, I used `fdisk -l` to list all of the disks. It showed me that I did properly set up the second disk.
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/1.jpg)
 
 I used `fdisk /dev/sdb` to select the second disk. I selected `n` and then `p` for primary. Then the defaults until it came up with `Command (m for help):` again.
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/2.jpg)
 
 I hit `w` on that second `Command` prompt. This wrote the partition named `/dev/sdb1`. `fdisk -l` showed `/dev/sdb1/`.
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/3.jpg)
 
 In the normal command line, I then used `mkfs.ext4 /dev/sdb1`. This formatted the sdb1 partition. The next part is to mount this partition to a specific directory. Under the root home page, I did `mkdir /images` to create the directory I needed to connect it to. After that, I used `vi /etc/fstab`. At the very bottom of the file, I added a line for /dev/sdb1 to make sure it would always mount to the images directory.
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/4.jpg)
 
 After writing that file, I put in `mount -a`. Using `ls -l` on the /images directory showed that there's 'lost+found' now.
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/5.jpg)
 
 I installed git and then cloned the FOG project Github link. `git clone https://github.com/FOGProject/fogproject.git`
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/6.jpg)
 
 Before running the files in fogproject, I made sure that the permissions for the images directory was the following, and that the following was added permanently to the firewall:
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/8.jpg)
 
 I went into the new fogproject git directory and then the bin `cd fogproject/bin/`. Then I ran the installfog.sh file. `sudo ./installfog.sh`. It included configuring the following settings via Y/N:
 
@@ -568,13 +568,15 @@ I went into the new fogproject git directory and then the bin `cd fogproject/bin
 * Yes HTTPS
 * No change hostname
 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/7.jpg)
+
 It then asked to continue, that was a Yes. It took awhile to do this. It eventually asked to set a database root password. Once it was done with that, it gave me a link to go to via HTTPS. Using a different window/vm I went to the link and did not touch the fog vm. I followed it to this page:
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/9.jpg)
 
 Once it was done installing/setting up, I went back to the fog vm and hit 'enter' to continue. It took awhile to do this too. Once it finished, it gave me default information. I was able to login to the main page with it.
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/10.jpg)
 
 Under User Management > List All Users > fog, I went to Change password to do that.
 
@@ -582,77 +584,83 @@ Under User Management > List All Users > fog, I went to Change password to do th
 
 I started off here by going to dc10-tao, in the Server Manager > DHCP > dc10-tao.tao.local > IPv4 > Scope > Scope Options. I added 066 and 067 to the options.
 
-![]() 
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/11.jpg) 
 
 The next part takes the base snapshot of xubuntu-wan-tao, but I hadn't actually taken that snapshot so I just made a new, duplicate xubuntu vm called xubuntu2, which I set up identically to xubuntu-wan-tao (up to the point that I took a snapshot).
 
 I then created a linked clone with xubuntu2, and then a base vm called 'xubuntu-20.04-base' using the linked clone. I created a snapshot of that base vm and then deleted the linked clone.
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/12.jpg)
 
 After deleting the linked clone (xubuntu2.linked), I created a new linked clone vm called xubuntu-capture-target using the base vm and the base vm's new safe snapshot.
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/13.jpg)
 
-On the fog website, I made my way to Image Management > Create New Image. I created one named 'xubuntu-20.04'. I selected:
+On the fog website, I made my way to Image Management > Create New Image. 
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/14.jpg)
+
+I created one named 'xubuntu-20.04'. I selected:
 
 * Default Storage Group
 * Linux Operating System
 * xubuntu-20.04 Image Path (under /images/, remember that directory?).
 * Multiple Partition Image - Single Disk (Not Resizable)
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/16.jpg)
 
 The rest is default, so I selected 'add'. Under List All Images, xubuntu-20.04 showed up. The next part is registering the xubuntu-capture-target. This took me about 10 tries, maybe more, but eventually I got it. I went into the VM settings and the options and changed it to force into BIOS on boot up. 
 
-![22]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/22.jpg)
 
 Then in the boot up utility, I went to Boot by hitting right-arrow 3 times. Then I scrolled down to Network boot from VMware VMXNET3 by hitting down-arrow 3 times. Then I moved that up to the top to prioritize that setting by hitting the plus/equals button 3 times. Then I hit F10 and confirmed.
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/17.jpg)
 
 Throughout this process it will eventually reach the following page:
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/18.jpg)
 
 I selected Quick Registration and Inventory. This is where the timing got very very specific. Too early or too late will meant it won't work, it had a tiny window of time. It scrolled through Information (Motherboard Information, CPU Information, etc). As soon as it finished that, I shut it down manually. I had to do this by having the shut down prepared in a separate window right next to the window that had the vm up. I could check whether it actually worked by going to hosts on the fog website.
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/19.jpg)
 
 The little green symbol is supposed to be the windows logo because it mis-identified what OS it was. I clicked the yellow button next to the green and blue buttons. This button meant that I was copying the disk of capture-target to the /images/ directory of the fog vm. This opened a new page.
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/20.jpg)
 
 I picked the xubuntu-20.04 image and updated it. Under Task Management, I went to List All Hosts, clicked the yellow button again, and then went back to Active Tasks where it listed it as an Active Task.
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/21.jpg)
+
+(This is before I hit the yellow button again, just showing what it looked like)
 
 After that, I went back to xubuntu-capture-target's settings and changed the VM Option > Boot Options back to Force boot up into BIOS. I once again hit F10 to boot it up. The screen went through a process like so:
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/24.jpg)
 
 Once it finished, I checked the Image Management and the xubuntu-20.04 image where it showed that 30.00GB was on the client. That was proof that it worked.
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/25.jpg)
 
 I then created a new VM called xubuntu-deploy. 
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/26.jpg)
 
 Then ESXi 6.5 and later.
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/27.jpg)
 
 The following settings, Hard Disk Thin Provisioned:
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/28.jpg)
 
 Also selected Force Boot to BIOS again. then I started up xubuntu-deploy. I moved Network boot back up to the top and then once I got to the following page, I selected Deploy Image.
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/29.jpg)
 
 I logged in with the fog credentials and then selected the xubuntu-20.04 image. Then I made sure it was working by taking this screenshot of the boot up process:
 
-![]()
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/30.jpg)
 
 # [Back to the Top](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
