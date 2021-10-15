@@ -663,4 +663,18 @@ I logged in with the fog credentials and then selected the xubuntu-20.04 image. 
 
 ![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/30.jpg)
 
+**Deliverable 4 Pics**
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/31.jpg)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/32.jpg)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/33.jpg)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/34.jpg)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/35.jpg)
+
+![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/36.jpg)
+
 # [Back to the Top](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
