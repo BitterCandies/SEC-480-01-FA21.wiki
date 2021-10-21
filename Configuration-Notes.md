@@ -681,7 +681,7 @@ I logged in with the fog credentials and then selected the xubuntu-20.04 image. 
 # Milestone 6
 
 This milestone was pretty straightforward. I wrote this file out:
-[480-utils.ps1]()
+[480-utils.ps1](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/480-utils.ps1)
 
 I used the following sources to help me, but most of it I had figured out:
 * [How to Install Visual Studio Code on Ubuntu 20.04](https://linuxize.com/post/how-to-install-visual-studio-code-on-ubuntu-20-04/)
