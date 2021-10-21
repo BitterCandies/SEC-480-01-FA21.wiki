@@ -53,3 +53,10 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 # 10/14/2021
 * Finished deliverable 4 and created the centos7-deploy vm.
 * Milestone 5 finished.
+
+# 10/19/2021
+* I started writing 480-utils.ps1.
+
+# 10/20/2021
+* I finished writing 480-utils.ps1.
+* I finished Milestone 6.
