@@ -2,6 +2,7 @@
 * [Milestone 3](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes#milestone-3)
 * [Milestone 4](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes#milestone-4)
 * [Milestone 5](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes#milestone-5)
+* [Milestone 6](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes#milestone-6)
 
 # Milestone 1
 
@@ -676,5 +677,16 @@ I logged in with the fog credentials and then selected the xubuntu-20.04 image. 
 ![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/35.jpg)
 
 ![](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/milestone5/36.jpg)
+
+# Milestone 6
+
+This milestone was pretty straightforward. I wrote this file out:
+[480-utils.ps1]()
+
+I used the following sources to help me, but most of it I had figured out:
+* [How to Install Visual Studio Code on Ubuntu 20.04](https://linuxize.com/post/how-to-install-visual-studio-code-on-ubuntu-20-04/)
+* [Working with GitHub in VS Code](https://code.visualstudio.com/docs/editor/github) 
+
+If I looked up anything, it was miniscule, like how to color the text for Write-Host (the answer is by adding `-fore {color}` to the end. 
 
 # [Back to the Top](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
