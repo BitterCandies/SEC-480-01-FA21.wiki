@@ -63,3 +63,6 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 
 # 10/28/2021
 * This was mostly just working on Milestone 7. Instead of simply editing 480-utils.ps1, I created draft versions of it to act as snapshots in case any of my code messed up. I also added 480-vars.ps1 to read configurable default variables and put them into 480-utils.
+
+# 11/04/2021
+* Added vm starting functionality to draft 3.
