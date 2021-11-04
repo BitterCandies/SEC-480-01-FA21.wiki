@@ -3,6 +3,7 @@
 * [Milestone 4](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes#milestone-4)
 * [Milestone 5](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes#milestone-5)
 * [Milestone 6](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes#milestone-6)
+* [Milestone 7](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes#milestone-7)
 
 # Milestone 1
 
@@ -688,5 +689,9 @@ I used the following sources to help me, but most of it I had figured out:
 * [Working with GitHub in VS Code](https://code.visualstudio.com/docs/editor/github) 
 
 If I looked up anything, it was miniscule, like how to color the text for Write-Host (the answer is by adding `-fore {color}` to the end. 
+
+# Milestone 7
+
+I used the following sources to continue the file I had previously created:
 
 # [Back to the Top](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
