@@ -66,3 +66,9 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 
 # 11/04/2021
 * Added vm starting functionality to draft 3.
+
+# 12/15/2021
+* I've finished up adding the other functionalities, including making a draft 4. 
+* I added all of the ansible stuff. 
+* I kept running into strange problems with the way the command outputs worked. Sometimes when I ran 480-utils, the outputs would give what I wanted like a simple list of VM names, and sometimes the exact same, unchanged code would make the outputs give out all of the details of each vm, instead of just their names. I don't know what the problem is there, but the code works overall, it's just some of the commands in it like Get-VM that have been running into a couple of issues. No issues that overall affect anything else, but it just doesn't make it look as good.
+* Finished Milestone 7 otherwise.
