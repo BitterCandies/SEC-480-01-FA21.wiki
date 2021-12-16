@@ -704,7 +704,7 @@ I used the following sources to continue the file I had previously created:
 
 [set network adapter](https://vdc-repo.vmware.com/vmwb-repository/dcr-public/cd82421a-ee01-40a9-97c3-424ae49db692/972fed92-0e32-4993-9d35-0557c829bebd/doc/Set-NetworkAdapter.html)
 
-https://www.youtube.com/watch?v=6cofDjS7m6A 
+[vm network adapter changing](https://www.youtube.com/watch?v=6cofDjS7m6A)
 
 [loop a range](https://stackoverflow.com/questions/50849416/powershell-loop-range-with-steps/50849553)
 
