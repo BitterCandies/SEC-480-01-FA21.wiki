@@ -76,7 +76,7 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 * There were not many problems at all, only running into two major ones while creating the ubuntu files. I'll go into detail in the configuration notes.
 
 # 12/16/2021
-* Milestone 9, I'm going to attempt to automate two centos linux boxes to add MACsec from them, which is from my network privacy project.
+* Milestone 9, I'm going to attempt to automate two centos linux boxes to add MACsec to them, which is from my network privacy project.
 * I will have to configure the following:
   * Ip address (5.20,5.21)
   * admin user (tao)
