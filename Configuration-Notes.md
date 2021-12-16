@@ -694,4 +694,22 @@ If I looked up anything, it was miniscule, like how to color the text for Write-
 
 I used the following sources to continue the file I had previously created:
 
+[importing variables into a ps1](https://stackoverflow.com/questions/13015953/import-variables-from-text-file-in-powershell) 
+
+[global variables](https://techgenix.com/powershell-global-variable/)
+
+[switches](https://docs.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-switch?view=powershell-7.1)
+
+[break loops](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_break?view=powershell-7.1#:~:text=in%20a%20script.-,Using%20break%20in%20loops,or%20while%20%2C%20in%20a%20script.)
+
+[set network adapter](https://vdc-repo.vmware.com/vmwb-repository/dcr-public/cd82421a-ee01-40a9-97c3-424ae49db692/972fed92-0e32-4993-9d35-0557c829bebd/doc/Set-NetworkAdapter.html)
+
+https://www.youtube.com/watch?v=6cofDjS7m6A 
+
+[loop a range](https://stackoverflow.com/questions/50849416/powershell-loop-range-with-steps/50849553)
+
+[getting from folder structure](https://communities.vmware.com/t5/VMware-PowerCLI-Discussions/Use-Get-Folder-to-get-a-count-of-all-VMs-in-folder-structure/td-p/293918)
+
+[add port groups and virtual switches](https://www.virtuallyshane.com/posts/powercli-to-add-port-groups-to-standard-virtual-switches)
+
 # [Back to the Top](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
