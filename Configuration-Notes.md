@@ -715,7 +715,7 @@ I used the following sources to continue the file I had previously created:
 
 # Milestone 8
 
-I added the static route 10.0.5.0/24 to 480-fw10 and  then used the vyos_config module for the DHCP services on blue10-lan. This meant setting NetAdapter1 on blue10-fw to 480-WAN and NetAdapter2 to blue10-lan. Instead of using vyos1.txt, I used [vyos2.yaml](). I additionally used [vyos-blue.yml]() to configure the vyos dhcp on blue10-fw. 
+I added the static route 10.0.5.0/24 to 480-fw10 and  then used the vyos_config module for the DHCP services on blue10-lan. This meant setting NetAdapter1 on blue10-fw to 480-WAN and NetAdapter2 to blue10-lan. Instead of using [vyos1.txt](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/blue10-fw/vyos1.txt), I used [vyos2.yaml](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/blue10-fw/vyos2.yaml). I additionally used [vyos-blue.yml](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/vyos-blue.yml) to configure the vyos dhcp on blue10-fw. 
 
 `ansible-playbook -i blue10-fw/vyos2.yaml --ask-pass vyos-blue.yml`
 
@@ -723,8 +723,41 @@ Yes, I was too lazy to change the blue10-fw directory to inventories. Anyway, af
 
 On to 8.2, I created the 3 linked clones, centos-1, centos-2, and centos-3 to the blue10-lan network. I started them up and then they automatically picked up dhcp leases from blue10-fw. I could check this by using `show dhcp server leases` out-of-conf on blue10-fw. 
 
-I pretty much just copied the ansible scripts that were shown in the video, very original. Credits, of course. These scripts included [linux.yaml](), [centos-playbook.yml](), and [ifcfg.j2](). The linux.yaml was specifically for creating variables to pass to the centos-playbook.yml and the ifcfg.j2. the centos-playbook.yml was the main playbook, and then the ifcfg.j2 was the network configuration centos-specific file to pass into /etc/sysconfig/network-scripts/. The main points of the centos-playbook.yml were to set the hostname, add 480 to /etc/sudoers.d, add ifcfg.j2 to its respective directory, change the network interfaces, and then pass the public key for tao@xubuntu-wan-tao
+I pretty much just copied the ansible scripts that were shown in the video, very original. Credits, of course. These scripts included [linux.yaml](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/blue10-fw/linux.yaml), [centos-playbook.yml](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/centos-playbook.yml), and [ifcfg.j2](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/files/ifcfg.j2). The linux.yaml was specifically for creating variables to pass to the centos-playbook.yml and the ifcfg.j2. the centos-playbook.yml was the main playbook, and then the ifcfg.j2 was the network configuration centos-specific file to pass into /etc/sysconfig/network-scripts/. 
 
+The main points of the centos-playbook.yml were to:
+* set the hostname
+* add 480 to /etc/sudoers.d
+* add ifcfg.j2 to its respective directory
+* change the network interfaces
+* pass the public key for tao@xubuntu-wan into the .ssh directories of all of the centos deployer users.
 
+I don't recall running into any problems doing any of this. The only problems may have been small ones, like missing spaces or mis-typed words in the yaml's.
+
+For 8.3, I downloaded the ubuntu live server iso from rackstation2.cyber.local:5000 and then uploaded it into the super10 datastore2. Then I created a base vm. I made sure it was thin provisioned as always and set the datahost or whatever to the ISO file. Then I turned it on and set it to as many default as I could, besides making the sudo user and setting the hostname. After finishing the initial setup, I took off the ISO file and disconnected it, and then it could reboot and I could actually get into it. I followed the [script](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ubuntu-server-sealer.sh) (although I didn't think setting the hostname was necessary since it was already set). After all of that, I made sure it had a Safe snapshot and then created the base image. After that, the 2 linked clones. I started the clones on blue10-lan where they could pick up 5.78 and 5.79 for dhcp ips. 
+
+As for doing the ansible playbooks, I made copies of each respective file. [ubuntu-playbook.yml](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/ubuntu-playbook.yml), [ubuntu.yaml](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/blue10-fw/ubuntu.yaml), and then [ubuntu-ifcfg.j2](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/files/ubuntu-ifcfg.j2). I copied everything as best I could, changing the respective settings in ubuntu.yaml. I did a first test run of the ansible playbook as usual. First, it told me that it couldn't change the network interfaces. This is because ubuntu doesn't use ifcfg.j2 files. In fact, it doesn't even have a /etc/sysconfig directory.
+
+I looked around for the ubuntu equivalent and found that it was /etc/network/interfaces. The interfaces file was empty on ubuntu-1, but I looked up the syntax and edited ubuntu-ifcfg.j2 (but I did keep the name just so I could reference it as the network configuration). Instead of what looked more like ifcfg.j2, ubuntu-ifcfg.j2 looked very different but still referenced variables from ubuntu.yaml. I did end up editing ubuntu.yaml to add a few variables. And of course, I had to edit ubuntu-playbook.yml so that it would insert the proper file into the proper location. 
+
+When I tried the ubuntu playbook again, it actually succeeded much to my surprise. However, the ubuntu-1 and ubuntu-2 ips didn't actually change. The file was just on there, but not being used. So I had go into ubuntu-1 and I discovered that in order for them to change, I had to restart the network service and use ifup/ifdown. But, neither of them could update or upgrade or install anything because the dns servers were messed up. So I had to 
+
+`echo 'nameserver 8.8.8.8' | sudo tee /etc/resolv.conf > /dev/null`
+
+The source I found said /etc/resolvconf/resolv.conf.d/base but I actually learned that it didn't exist and it was just /etc/resolv.conf. Once I did that, it fixed the dns problem so it could access us.archive.ubuntu.com or whatever. Then I ran `apt-get update && apt-get upgrade` and also `apt install network-manager ifupdown`. So finally, I did `systemctl restart network-manager` and `ifdown ens160; ifup ens160`. Despite it's insistence that ens160 was not configured, it did add the proper ips to the ens160 interfaces. But, the old ips were still on there. So I manually deleted them via `ip addr del 10.0.5.78/24 dev ens160`. 5.79 respectively. 
+
+And finally, retrieveip (my get ip function in 480-utils) returned with the proper ip. I also still didn't set cloud.cfg or the jinja template, so I don't really know what to say about all of that. All I know is that technically the playbook worked, and technically they got the proper ips at some point.
+
+Here are some of the sources I used during this:
+
+[Finding ubuntu's version of /etc/sysconfig](https://www.linuxquestions.org/questions/ubuntu-63/where-is-the-file-etc-sysconfig-network-595673/)
+
+[The regular syntax for /etc/network/interfaces, including the ifdown/ifup command](https://www.swiftstack.com/docs/install/configure_networking.html)
+
+[Different ways to restart the network on ubuntu. I arguably didn't need this but it did refresh my mind of the possibilities](https://itsfoss.com/restart-network-ubuntu/)
+
+[Editing the nameservers so that it connects to us.archive.ubuntu.com](https://askubuntu.com/questions/91543/apt-get-update-fails-to-fetch-files-temporary-failure-resolving-error)
+
+[Removing ips from interfaces](https://serverfault.com/questions/486872/remove-ip-with-ip-command-in-linux)
 
 # [Back to the Top](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
