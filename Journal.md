@@ -76,4 +76,4 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 * There were not many problems at all, only running into two major ones while creating the ubuntu files. I'll go into detail in the configuration notes.
 
 # 12/16/2021
-* Milestone 9, I'm instead going to try to set up keepalived and nginx so that there is a reachable nginx server with high-availability (available to curl from 480-fw10).
+* Skipping Milestone 9 to move on to Milestone 10. Maybe, just maybe, I'll return to it when I'm done with the others. Unlikely.
