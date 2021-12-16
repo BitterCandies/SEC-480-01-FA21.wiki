@@ -719,6 +719,12 @@ I added the static route 10.0.5.0/24 to 480-fw10 and  then used the vyos_config 
 
 `ansible-playbook -i blue10-fw/vyos2.yaml --ask-pass vyos-blue.yml`
 
+Yes, I was too lazy to change the blue10-fw directory to inventories. Anyway, after that, within the conf console on blue10-fw, I used `show service dhcp-server` to show that it had indeed been added by the ansible playbook.
+
+On to 8.2, I created the 3 linked clones, centos-1, centos-2, and centos-3 to the blue10-lan network. I started them up and then they automatically picked up dhcp leases from blue10-fw. I could check this by using `show dhcp server leases` out-of-conf on blue10-fw. 
+
+I pretty much just copied the ansible scripts that were shown in the video, very original. Credits, of course. These scripts included [linux.yaml](), [centos-playbook.yml](), and [ifcfg.j2](). The linux.yaml was specifically for creating variables to pass to the centos-playbook.yml and the ifcfg.j2. the centos-playbook.yml was the main playbook, and then the ifcfg.j2 was the network configuration centos-specific file to pass into /etc/sysconfig/network-scripts/. The main points of the centos-playbook.yml were to set the hostname, add 480 to /etc/sudoers.d, add ifcfg.j2 to its respective directory, change the network interfaces, and then pass the public key for tao@xubuntu-wan-tao
+
 
 
 # [Back to the Top](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
