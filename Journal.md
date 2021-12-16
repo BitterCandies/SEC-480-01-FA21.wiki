@@ -76,17 +76,4 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 * There were not many problems at all, only running into two major ones while creating the ubuntu files. I'll go into detail in the configuration notes.
 
 # 12/16/2021
-* Milestone 9, I'm going to attempt to automate two centos linux boxes to add MACsec to them, which is from my network privacy project.
-* I will have to configure the following:
-  * Ip address (5.20,5.21)
-  * admin user (tao)
-  * hostname (macsec-1, macsec-2)
-  * gateway (10.0.5.2)
-  * dns (10.0.5.2)
-* [Network Privacy Project](https://github.com/BitterCandies/SEC-440-01-FA21/wiki/Network-Privacy-Project)
-* For reference note, and only that which is related (not copying), Devin's sample does the following in the playbook:
-  * Sets hostname
-  * sets root pass
-  * sets normal user
-* I'll want to do more than that, of course, to set the network to something static. 
-* After that, I may want to just put all of the macsec commands that I can into a file that can run the commands? And then exchange things as necessary?
+* Milestone 9, I'm instead going to try to set up keepalived and nginx so that there is a reachable nginx server with high-availability (available to curl from 480-fw10).
