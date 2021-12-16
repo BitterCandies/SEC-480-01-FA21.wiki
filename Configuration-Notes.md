@@ -4,6 +4,7 @@
 * [Milestone 5](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes#milestone-5)
 * [Milestone 6](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes#milestone-6)
 * [Milestone 7](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes#milestone-7)
+* [Milestone 8](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes#milestone-8)
 
 # Milestone 1
 
@@ -714,6 +715,10 @@ I used the following sources to continue the file I had previously created:
 
 # Milestone 8
 
-I added the static route 10.0.5.0/24 to 480-fw10 
+I added the static route 10.0.5.0/24 to 480-fw10 and  then used the vyos_config module for the DHCP services on blue10-lan. This meant setting NetAdapter1 on blue10-fw to 480-WAN and NetAdapter2 to blue10-lan. Instead of using vyos1.txt, I used [vyos2.yaml](). I additionally used [vyos-blue.yml]() to configure the vyos dhcp on blue10-fw. 
+
+`ansible-playbook -i blue10-fw/vyos2.yaml --ask-pass vyos-blue.yml`
+
+
 
 # [Back to the Top](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
