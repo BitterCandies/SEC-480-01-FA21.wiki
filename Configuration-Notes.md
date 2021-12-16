@@ -712,4 +712,8 @@ I used the following sources to continue the file I had previously created:
 
 [add port groups and virtual switches](https://www.virtuallyshane.com/posts/powercli-to-add-port-groups-to-standard-virtual-switches)
 
+# Milestone 8
+
+I added the static route 10.0.5.0/24 to 480-fw10 
+
 # [Back to the Top](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
