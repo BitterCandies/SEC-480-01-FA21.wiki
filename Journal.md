@@ -74,3 +74,6 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 * Finished Milestone 7 otherwise.
 * I also started and completed Milestone 8.
 * There were not many problems at all, only running into two major ones while creating the ubuntu files. I'll go into detail in the configuration notes.
+
+# 12/16/2021
+* Milestone 9, I'm going to attempt to automate two centos linux boxes to add MACsec from them, which is from my network privacy project.
