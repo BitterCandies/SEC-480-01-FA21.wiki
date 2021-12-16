@@ -84,3 +84,9 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
   * gateway (10.0.17.2)
   * dns (10.0.17.2)
 * [Network Privacy Project](https://github.com/BitterCandies/SEC-440-01-FA21/wiki/Network-Privacy-Project)
+* For reference note, and only that which is related (not copying), Devin's sample does the following in the playbook:
+  * Sets hostname
+  * sets root pass
+  * sets normal user
+* I'll want to do more than that, of course, to set the network to something static. 
+* After that, I may want to just put all of the macsec commands that I can into a file that can run the commands? And then exchange things as necessary?
