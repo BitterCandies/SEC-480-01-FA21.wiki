@@ -78,11 +78,11 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 # 12/16/2021
 * Milestone 9, I'm going to attempt to automate two centos linux boxes to add MACsec from them, which is from my network privacy project.
 * I will have to configure the following:
-  * Ip address (17.10,17.11)
+  * Ip address (5.20,5.21)
   * admin user (tao)
   * hostname (macsec-1, macsec-2)
-  * gateway (10.0.17.2)
-  * dns (10.0.17.2)
+  * gateway (10.0.5.2)
+  * dns (10.0.5.2)
 * [Network Privacy Project](https://github.com/BitterCandies/SEC-440-01-FA21/wiki/Network-Privacy-Project)
 * For reference note, and only that which is related (not copying), Devin's sample does the following in the playbook:
   * Sets hostname
