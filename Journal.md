@@ -76,4 +76,5 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 * There were not many problems at all, only running into two major ones while creating the ubuntu files. I'll go into detail in the configuration notes.
 
 # 12/16/2021
-* Skipping Milestone 9 to move on to Milestone 10. Maybe, just maybe, I'll return to it when I'm done with the others. Unlikely.
+* Skipping Milestone 9 to move on to Milestone 10. Maybe, just maybe, I'll return to it when I'm done with the others. Unlikely. This took me way longer than it should have and only because I had trouble with the ssh-ing at the beginning (same trouble I had before, by the way. I had to re-do sysprep while I was on VM Network and then switch to blue10-lan so that I could ssh into it).
+* After that it was pretty straightforward, just copying the ansible files and running them and doing the proper tests for blue10-dc.
