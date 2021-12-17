@@ -8,6 +8,7 @@
 | dc10-tao | 480-WAN | 10.0.17.4
 | blue10-fw | 480-WAN | 10.0.17.200 | eth0
 | blue10-fw | blue10-lan | 10.0.5.2 | eth1
+| blue10-dc | blue10-lan | 10.0.5.5
 | fog | 480-WAN | 10.0.17.5
 | vcenter | 480-WAN | 10.0.17.3
 | centos-1 | blue10-lan | 10.0.5.10
