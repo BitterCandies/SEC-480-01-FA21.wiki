@@ -764,4 +764,14 @@ Here are some of the sources I used during this:
 
 This one was pretty straightforward. I had some trouble with ssh'ing so I had to redo the sysprep on blue10-dc on VM Network and then change back to blue10-lan to ssh from xubuntu-wan. After that, it was quite straightforward. I just copied the ansible files and did the tests as needed. vyos2.yaml was re-used, but also [dhcp-to-static.ps1.j2](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/mten/dhcp-to-static.ps1.j2) was created along with [windows-domain.yml](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/mten/windows-domain.yml), [windows-networking.yml](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/mten/windows-networking.yml), and [windows.yaml](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/mten/windows.yaml).
 
+# Milestone 11
+
+I created [domain-joiner.yml](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/meleven/domain-joiner.yml) in this one and the blue10-fs server, along with the two wks boxes. I did not get as far as joining the workstations to the domain. I did run into a very long problem with the domain joiner as I was quite close to completing it but it kept returning with an error
+
+`System cannot find the file specified`
+
+Or something along those lines. Even if there were no files referred to in the domain-joiner nor in windows.yaml. I did figure out that it was the OU=blue10 that was an issue, so I removed that and ended up getting fs01 to join.
+
+I also had a different strange problem where vsphere was no longer detecting the ips of the new boxes, this includes dc, fs, and the two wks. I did not figure out that problem.
+
 # [Back to the Top](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
