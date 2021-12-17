@@ -762,6 +762,6 @@ Here are some of the sources I used during this:
 
 # Milestone 10
 
-This one was pretty straightforward. I had some trouble with ssh'ing so I had to redo the sysprep on blue10-dc on VM Network and then change back to blue10-lan to ssh from xubuntu-wan. After that, it was quite straightforward. I just copied the ansible files and did the tests as needed. vyos2.yaml was re-used, but also [dhcp-to-static.ps1.j2]() was created along with [windows-domain.yml](), [windows-networking.yml](), and [windows.yaml]().
+This one was pretty straightforward. I had some trouble with ssh'ing so I had to redo the sysprep on blue10-dc on VM Network and then change back to blue10-lan to ssh from xubuntu-wan. After that, it was quite straightforward. I just copied the ansible files and did the tests as needed. vyos2.yaml was re-used, but also [dhcp-to-static.ps1.j2](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/mten/dhcp-to-static.ps1.j2) was created along with [windows-domain.yml](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/mten/windows-domain.yml), [windows-networking.yml](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/mten/windows-networking.yml), and [windows.yaml](https://github.com/BitterCandies/SEC-480-01-FA21/blob/main/ansible/mten/windows.yaml).
 
 # [Back to the Top](https://github.com/BitterCandies/SEC-480-01-FA21/wiki/Configuration-Notes)
