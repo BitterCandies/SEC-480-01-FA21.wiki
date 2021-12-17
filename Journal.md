@@ -78,3 +78,6 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 # 12/16/2021
 * Skipping Milestone 9 to move on to Milestone 10. Maybe, just maybe, I'll return to it when I'm done with the others. Unlikely. This took me way longer than it should have and only because I had trouble with the ssh-ing at the beginning (same trouble I had before, by the way. I had to re-do sysprep while I was on VM Network and then switch to blue10-lan so that I could ssh into it).
 * After that it was pretty straightforward, just copying the ansible files and running them and doing the proper tests for blue10-dc.
+
+# 12/17/2021
+* I got stuck for awhile and did my best to get as far as I could through Milestone 11. I was slowed down quite a bit because of the ssh problems with fs01, as they had been with dc. I also got stuck for awhile dealing with un-detailed error messages while creating domain-joiner.
